@@ -1,0 +1,3 @@
+# Licencias bloqueadas de NeuroLab: un FOLIO de licencia o un CÓDIGO DE EQUIPO por renglón.
+# Al guardar este archivo, GitHub vuelve a firmar neurolab.json y las computadoras con internet lo ven en unas horas.
+# Para desbloquear, borra el renglón. Sin internet, cada computadora sigue con la última lista que vio.

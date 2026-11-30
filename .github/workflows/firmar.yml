@@ -1,0 +1,32 @@
+# Firma neurolab.json cuando se publica una versión nueva o cambia la lista de licencias bloqueadas.
+name: Firmar aviso de actualizaciones
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: [bloqueadas.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: firmar
+jobs:
+  firmar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Firmar
+        env:
+          NL_LLAVE_ACT: ${{ secrets.NL_LLAVE_ACT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node herramientas/firmar.mjs
+      - name: Guardar
+        run: |
+          git config user.name "firmador"
+          git config user.email "firmador@users.noreply.github.com"
+          git add neurolab.json
+          git diff --cached --quiet || git commit -m "Aviso de actualizaciones firmado"
+          git push
