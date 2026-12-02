@@ -14,7 +14,11 @@ jobs:
   firmar:
     runs-on: ubuntu-latest
     steps:
+      # Siempre la rama main: al publicar una versión, GitHub deja el código en la etiqueta (sin rama) y no se podía
+      # guardar el aviso firmado (falló con v0.9.10, 01/12/2026).
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
