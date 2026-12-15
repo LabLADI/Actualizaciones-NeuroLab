@@ -13,6 +13,10 @@ concurrency: firmar
 jobs:
   firmar:
     runs-on: ubuntu-latest
+    # Firma solo con aprobación del dueño (10/12/2026). El entorno "firmar-actualizaciones" se configura en
+    # Settings → Environments con revisores obligatorios y solo la rama main; el secreto NL_LLAVE_ACT vive ahí,
+    # así ningún otro flujo ni otra rama puede usar la llave. Ver README → "Aprobación antes de firmar".
+    environment: firmar-actualizaciones
     steps:
       # Siempre la rama main: al publicar una versión, GitHub deja el código en la etiqueta (sin rama) y no se podía
       # guardar el aviso firmado (falló con v0.9.10, 01/12/2026).
